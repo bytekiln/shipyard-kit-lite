@@ -52,7 +52,7 @@ Lite has no session-start hook. Run `/resume` yourself at the start of a session
 | Step-by-step guide | No | Yes |
 | Updates | Via this repository | Free, via the customer portal |
 
-Get the Full version: `https://polar.sh/bytekiln`
+Get the Full version: [Shipyard Kit on Polar](https://buy.polar.sh/polar_cl_fRw9U1pkAKF1ZvGjzO4jXnj06ma4YyAmjTvZu2HCdXw)
 
 Full has a 14-day refund, no questions asked. It does not promise sales or income. It is a workflow and starting code.
 
