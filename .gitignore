@@ -1,0 +1,16 @@
+# Secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+**/.dev.vars
+
+# Node
+node_modules/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Personal Claude Code settings
+.claude/settings.local.json
