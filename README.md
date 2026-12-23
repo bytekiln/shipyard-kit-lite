@@ -34,6 +34,18 @@ Then start Claude Code in `your-project` and ask it to run `git push`. The hook 
 
 Full is $29, one time, with a 14-day refund. It is a workflow and starting code. It does not promise sales or income. [Get Shipyard Kit Full](https://buy.polar.sh/polar_cl_fRw9U1pkAKF1ZvGjzO4jXnj06ma4YyAmjTvZu2HCdXw)
 
+## Who this is for
+
+- Developers who use Claude Code and want guard rails for common risky commands.
+- Developers who want to resume work in the next session from a task file.
+- People who want to read and change plain files before they trust them.
+
+## Who it's not for
+
+- Teams that need a security sandbox. The hooks are a safety net only.
+- People who want the task file loaded automatically at session start. Lite has no session-start hook.
+- People who want sub-agents or code starters. Those are in Full.
+
 ## What is inside
 
 - `.claude/hooks/guard-bash.mjs` and the `deny` list in `.claude/settings.json`. They block:
@@ -62,6 +74,26 @@ The hooks are a safety net for common mistakes. They are not a sandbox, and they
 6. Test the guard. Ask the agent to run `git push`. The hook should block it.
 
 Lite has no session-start hook. Run `/resume` yourself at the start of a session, and `/checkpoint` at a break.
+
+## FAQ
+
+**Is this made by Anthropic?**
+No. It is unofficial and not affiliated with Anthropic.
+
+**Do I need an account or a server?**
+Lite itself needs no server and no account. Claude Code is not included.
+
+**Does the hook block every dangerous command?**
+No. It blocks the commands listed in "What is inside". It is not a sandbox.
+
+**Can I add it to an existing project?**
+Yes. Merge the files with your own. Do not overwrite your existing `docs/tasks.md`.
+
+**Which systems does it run on?**
+Windows, macOS or Linux, with Node.js 20 or newer. It was built and tested on Windows.
+
+**Can I use it for commercial work?**
+Lite is under the MIT license. See `LICENSE` for the terms.
 
 ## Support
 
