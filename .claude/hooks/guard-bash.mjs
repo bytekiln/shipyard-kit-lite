@@ -90,7 +90,7 @@ const cmd = stripCommitMessages(rawCmd);
 // Mentions of .env / .env.* / .dev.vars files (".env.example" is allowed).
 // Separators "/" and "\" are both handled, so Windows and POSIX paths match.
 const secretRe =
-  /(^|[\s"'\/\\=:<>|;&(])\.(env(?!\.example\b)(\.[\w-]+)?|dev\.vars)(?=$|[\s"'\/\\;&|)<>])/i;
+  /(^|[\s"'`\/\\=:<>|;&(])\.(env(?!\.example\b)(\.[\w-]+)?|dev\.vars)(?=$|[\s"'`\/\\;&|)<>])/i;
 
 // Commands that must be run by the human. Edit this list to fit your workflow.
 // To let Claude run one of them, delete its line (and its deny entry in settings.json).
