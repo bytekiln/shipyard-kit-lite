@@ -23,7 +23,16 @@
       "Bash(npx wrangler secret:*)",
       "Bash(wrangler secret:*)",
       "Bash(git push:*)",
-      "Bash(npm publish:*)"
+      "Bash(npm publish:*)",
+      "PowerShell(Remove-Item *-Recurse*)",
+      "PowerShell(apify login *)",
+      "PowerShell(apify push *)",
+      "PowerShell(npx wrangler deploy *)",
+      "PowerShell(wrangler deploy *)",
+      "PowerShell(npx wrangler secret *)",
+      "PowerShell(wrangler secret *)",
+      "PowerShell(git push *)",
+      "PowerShell(npm publish *)"
     ]
   },
   "hooks": {
@@ -31,7 +40,7 @@
       {
         "matcher": "Bash|PowerShell",
         "hooks": [
-          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-bash.mjs\"", "timeout": 10 }
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-bash.mjs"], "timeout": 10 }
         ]
       }
     ]

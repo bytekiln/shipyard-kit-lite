@@ -1,6 +1,6 @@
 # Shipyard Kit Lite
 
-Free safety hooks and session memory for AI coding agents: block `.env` access, `git push`, deploys and `rm -rf`, and resume your work in the next session.
+Free safety hooks and session memory for AI coding agents: block `.env` access, `git push` and deploys, deny `rm -rf` and `Remove-Item -Recurse`, and resume your work in the next session.
 
 Works with Claude Code (unofficial; not affiliated with Anthropic).
 
@@ -51,7 +51,7 @@ Full is $29, one time, with a 14-day refund. It is a workflow and starting code.
 - `.claude/hooks/guard-bash.mjs` and the `deny` list in `.claude/settings.json`. They block:
   - reading or editing `.env` and `.dev.vars` files, and shell commands that mention them (`.env.example` is allowed);
   - `git push`, `npm publish`, `apify login`, `apify push`, `wrangler deploy`, `wrangler secret`;
-  - `rm -rf` and `Remove-Item -Recurse`.
+  - recursive delete typed as `rm -rf` (Bash tool) or `Remove-Item ... -Recurse` (PowerShell tool). This one is a deny rule only, not part of the hook, and other spellings (`rm -r -f`, `rm -fr`, `Remove-Item -r`) are not matched.
 - `.claude/skills/resume` and `.claude/skills/checkpoint`. They resume from the "Current position" in `docs/tasks.md` and record progress at a break.
 - `CLAUDE.md`: a short rule set (never publish by yourself, never touch secrets, respect scraping limits, no "done" without tests).
 - `docs/tasks.md` and `docs/history.md`: templates for the resume skills.
@@ -61,8 +61,8 @@ The hooks are a safety net for common mistakes. They are not a sandbox, and they
 ## Requirements
 
 - Node.js 20 or newer (the hook is a plain Node.js file).
-- A version of Claude Code that supports hooks and skills.
-- Windows, macOS or Linux. Built and tested on Windows.
+- A recent version of Claude Code that supports skills, exec-form hooks (`args`) and `PowerShell(...)` permission rules.
+- Windows, macOS or Linux. Built and tested on Windows. Git Bash is not required for the hook: it starts `node` directly, without a shell.
 
 ## Install (about 3 minutes)
 
