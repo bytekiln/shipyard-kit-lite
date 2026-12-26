@@ -86,6 +86,10 @@ function stripCommitMessages(src) {
   return out.join('');
 }
 const cmd = stripCommitMessages(rawCmd);
+// A second view with line continuations and escaped spaces joined (-c user.name=a\ b, or a
+// backtick in PowerShell). The publish rules check both views, because a backslash is also a
+// normal character in Windows paths (git -C dir\ push).
+const joined = cmd.replace(/[\\`]\r?\n/g, ' ').replace(/[\\`][ \t]/g, '_');
 
 // Mentions of .env / .env.* / .dev.vars files (".env.example" is allowed).
 // Separators "/" and "\" are both handled, so Windows and POSIX paths match.
@@ -115,7 +119,7 @@ if (secretRe.test(cmd)) {
   process.exit(2);
 }
 for (const [re, name] of publishRules) {
-  if (re.test(cmd)) {
+  if (re.test(cmd) || re.test(joined)) {
     console.error(
       `Blocked by project hook: "${name}" must be run by the user, not by Claude. ` +
         'Ask the user for approval and show them the exact command to run in their own terminal.',
