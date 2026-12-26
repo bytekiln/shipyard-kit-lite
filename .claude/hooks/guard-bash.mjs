@@ -1,4 +1,4 @@
-// PreToolUse hook for Bash / PowerShell.
+// PreToolUse hook for Bash / PowerShell / Monitor (all pass the shell text in tool_input.command).
 // Blocks (1) commands that touch secret files and (2) publish/deploy commands
 // that a human should run. Exit code 2 blocks the call and shows stderr to Claude.
 // Pure Node 20 ESM, no dependencies; works the same on Windows, macOS and Linux.

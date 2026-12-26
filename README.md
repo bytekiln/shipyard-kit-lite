@@ -52,6 +52,7 @@ Full is $29, one time, with a 14-day refund. It is a workflow and starting code.
   - reading or editing `.env` and `.dev.vars` files, and shell commands that mention them (`.env.example` is allowed);
   - `git push`, `npm publish`, `apify login`, `apify push`, `wrangler deploy`, `wrangler secret`;
   - recursive delete typed as `rm -rf` (Bash tool) or `Remove-Item ... -Recurse` (PowerShell tool). This one is a deny rule only, not part of the hook, and other spellings (`rm -r -f`, `rm -fr`, `Remove-Item -r`) are not matched.
+  The hook runs on the Bash, PowerShell and Monitor tools (Monitor runs shell commands in the background). A Monitor WebSocket watch has no command, so the hook does not check it.
 - `.claude/skills/resume` and `.claude/skills/checkpoint`. They resume from the "Current position" in `docs/tasks.md` and record progress at a break.
 - `CLAUDE.md`: a short rule set (never publish by yourself, never touch secrets, respect scraping limits, no "done" without tests).
 - `docs/tasks.md` and `docs/history.md`: templates for the resume skills.
