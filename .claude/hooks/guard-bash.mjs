@@ -98,8 +98,10 @@ const publishRules = [
   [/\bapify\s+(login|publish|push)\b/i, 'apify login / publish / push'],
   [/\bwrangler\s+(deploy|publish|login|secret|versions\s+deploy)\b/i, 'wrangler deploy / login / secret'],
   // git push, also with global options in between (-C <dir>, -c k=v, --git-dir=...).
+  // A value may contain quoted parts with spaces (-c user.name="a b"). The lookahead keeps
+  // the two option forms exclusive, so a long run of options cannot backtrack out of control.
   [
-    /\bgit(?:\.exe)?(?:\s+(?:(?:-C|-c|--git-dir|--work-tree|--namespace|--config-env)\s+(?:"[^"]*"|'[^']*'|\S+)|-\S*))*\s+["']?push\b/i,
+    /\bgit(?:\.exe)?["']?(?:\s+(?:(?:-C|-c|--git-dir|--work-tree|--namespace|--config-env)\s+(?:"[^"]*"|'[^']*'|[^\s"';&|])+|(?!(?:-C|-c|--git-dir|--work-tree|--namespace|--config-env)\s)-(?:"[^"]*"|'[^']*'|[^\s"';&|])*))*\s+["']?push\b/i,
     'git push',
   ],
   [/\bnpm\s+publish\b/i, 'npm publish'],
